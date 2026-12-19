@@ -1147,6 +1147,53 @@ body:has(#full.on) .mnav,body:has(#full.on) .bar{visibility:hidden}
 #updx .uvers{margin:2px 0 14px}
 @media (min-width:761px) and (max-width:1279px){.qp{position:fixed!important;top:12px;right:12px;bottom:112px;width:min(360px,48vw)!important;z-index:25;background:#0d0c14f7!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 30px 80px #000c,inset 0 0 0 1px #ffffff14!important;animation:qpin .45s cubic-bezier(.2,.8,.2,1)}@keyframes qpin{from{opacity:0;transform:translateX(30px)}}}
 @media (prefers-reduced-motion:reduce){#upd.upd2 .usheet,#upd.upd2 .unotes li,#upd.upd2 .uglow,#upd.upd2 .uhalo{animation:none!important}}
+
+/* --- v29: update dialog v3 + liquid installer --- */
+#upd.u3 .usheet{width:min(440px,100%);padding:30px 26px 22px;text-align:center;animation:umorph 1.05s cubic-bezier(.7,0,.2,1) both}
+@keyframes umorph{0%{clip-path:inset(calc(50% - 26px) calc(50% - 92px) round 26px);transform:translateY(30px) scale(.8);opacity:0}22%{clip-path:inset(calc(50% - 26px) calc(50% - 92px) round 26px);transform:none;opacity:1}45%{clip-path:inset(calc(50% - 26px) calc(50% - 92px) round 26px)}100%{clip-path:inset(0 round 36px)}}
+#upd.u3 .upill{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;white-space:nowrap;animation:upill 1.05s ease both;pointer-events:none}
+@keyframes upill{0%,40%{opacity:1;scale:1}60%,100%{opacity:0;scale:.7}}
+#upd.u3 .upl{display:grid;animation:rot 1.2s cubic-bezier(.6,0,.4,1)}
+#upd.u3 .ucnt{animation:ucin .7s cubic-bezier(.2,.8,.2,1) .62s both}@keyframes ucin{from{opacity:0;transform:translateY(16px) scale(.97);filter:blur(6px)}}
+#upd.u3 .uorb{position:relative;width:96px;height:96px;margin:0 auto 14px;display:grid;place-items:center}
+#upd.u3 .uorb .lgw{position:relative;z-index:2;animation:ulb 1s cubic-bezier(.34,1.6,.64,1) .75s both,floatu 3.4s ease-in-out 1.8s infinite}
+#upd.u3 .uhalo{inset:-6px}
+#upd.u3 .uor{position:absolute;inset:-22px;pointer-events:none}#upd.u3 .uor i{position:absolute;inset:0;border-radius:50%;animation:rot 6s linear infinite}
+#upd.u3 .uor i::before{content:"";position:absolute;left:50%;top:0;width:8px;height:8px;border-radius:50%;translate:-50% -50%;background:#3ee6ff;box-shadow:0 0 12px #3ee6ff}
+#upd.u3 .uor i:nth-child(2){inset:-8px;animation-duration:8s;animation-direction:reverse}#upd.u3 .uor i:nth-child(2)::before{background:#ff3d8b;box-shadow:0 0 12px #ff3d8b;width:6px;height:6px}
+#upd.u3 .uor i:nth-child(3){inset:6px;animation-duration:4.5s}#upd.u3 .uor i:nth-child(3)::before{background:#ffb347;box-shadow:0 0 10px #ffb347;width:5px;height:5px}
+#upd.u3 .uor i:nth-child(4){inset:-14px;animation-duration:11s}#upd.u3 .uor i:nth-child(4)::before{background:#7b4dff;box-shadow:0 0 12px #7b4dff}
+#upd.u3 .uk{display:block;font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#3ee6ff}
+.uodo{display:inline-flex;justify-content:center;margin:6px 0 2px;font:800 clamp(44px,9vw,62px)/1 var(--disp);letter-spacing:-.02em;color:#fff;filter:drop-shadow(0 6px 22px #7b4dffaa);margin-bottom:8px}
+.odc{display:inline-block;height:1.05em;overflow:hidden;vertical-align:top}.ods{display:flex;flex-direction:column;transition:transform 1.1s cubic-bezier(.34,1.3,.64,1);transition-delay:calc(var(--k,0)*90ms)}.ods i{font-style:normal;height:1.05em;line-height:1.05em;display:block}
+.uodo.go .odc:not(.st) .ods{transform:translateY(calc(var(--n)*-1.05em))}
+.uodo .odc:not(.st){color:#9ef4ff}
+#upd.u3 .ufrom{font-size:13.5px;color:#ffffff90;margin-bottom:18px}#upd.u3 .ufrom b{color:#fff;display:inline!important;font-size:inherit!important;margin:0!important}#upd.u3 .uorb{margin-bottom:26px!important}.ods i{text-align:center}
+#upd.u3 .unotes{text-align:left}#upd.u3 .unotes li{animation-delay:calc(1s + var(--i,0)*110ms)}
+#upd.u3 .ubt{margin-top:18px}
+#upd.u3.bye .usheet{animation:ushout2 .5s cubic-bezier(.6,0,.4,1) forwards}@keyframes ushout2{to{opacity:0;transform:scale(.88);filter:blur(8px)}}
+#updx.x3{background:#05050af7}
+.ux3{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;animation:mpop .7s cubic-bezier(.34,1.4,.64,1) both;width:min(520px,92vw)}
+.lq{--p:0;position:relative;width:min(230px,54vw);aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 35% 30%,#ffffff1a,#ffffff05 60%);box-shadow:inset 3px 3px 2px -2px #ffffffd0,inset -2px -2px 2px -2px #ffffff80,inset 0 0 0 1.5px #ffffff26,inset 0 0 40px #7b4dff33,0 30px 80px #000c,0 0 80px #7b4dff40;margin-bottom:26px}
+.lqw{position:absolute;left:0;right:0;bottom:0;height:calc(var(--p)*1% + 8%);transition:height .12s linear}
+.lqw .w{position:absolute;left:0;top:-18px;width:200%;height:24px;display:flex;animation:lqm 2.6s linear infinite}.lqw .w svg{width:50%;height:100%;flex:none}
+.lqw .w1 svg path{fill:#7b4dff}.lqw .w2{top:-14px;animation-duration:3.8s;animation-direction:reverse;opacity:.75}.lqw .w2 svg path{fill:#3ee6ff}
+@keyframes lqm{to{transform:translateX(-50%)}}
+.lqf{position:absolute;inset:4px 0 0;background:linear-gradient(180deg,#7b4dff,#ff3d8b 70%,#ffb347)}
+.lqb{position:absolute;inset:0;pointer-events:none}.lqb i{position:absolute;bottom:-10px;width:8px;height:8px;border-radius:50%;background:#ffffff80;animation:lqbu 3s ease-in infinite}
+.lqb i:nth-child(1){left:22%}.lqb i:nth-child(2){left:45%;animation-delay:.7s;width:5px;height:5px}.lqb i:nth-child(3){left:63%;animation-delay:1.4s}.lqb i:nth-child(4){left:78%;animation-delay:2s;width:6px;height:6px}.lqb i:nth-child(5){left:35%;animation-delay:2.4s;width:4px;height:4px}
+@keyframes lqbu{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(calc(-1 * var(--p,0) * 2.1px - 10px));opacity:0}}
+.lqt{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;padding-top:calc(50% - .55em);font:800 clamp(44px,12vw,64px)/1 var(--disp);font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 4px 24px #0008;transition:opacity .4s,transform .5s}.lqt span{font-size:.45em;opacity:.8;margin-left:3px}
+.lqok{position:absolute;inset:0;display:grid;place-items:center;color:#fff;transform:scale(0) rotate(-30deg);transition:transform .7s cubic-bezier(.34,1.7,.64,1)}
+.lqr{position:absolute;inset:0;border-radius:50%;border:3px solid #fff;opacity:0}
+#updx.fin .lqt{opacity:0;transform:scale(.6)}#updx.fin .lqok{transform:none}#updx.fin .lqr{animation:ishk 1s cubic-bezier(.16,1,.3,1) forwards}
+#updx.fin .lq{animation:lqpop .7s cubic-bezier(.34,1.6,.64,1)}@keyframes lqpop{40%{transform:scale(1.08)}}
+.ux3 .xk{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#3ee6ff}.ux3 .uvers{margin:12px 0 22px}
+.xst{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.xst .st{display:flex;flex-direction:column;gap:8px;align-items:center}.xst .sb{width:100%;height:6px;border-radius:6px;background:#ffffff14;overflow:hidden}.xst .sb i{display:block;height:100%;width:calc(var(--sp,0)*100%);border-radius:6px;background:linear-gradient(90deg,#3ee6ff,#7b4dff,#ff3d8b);box-shadow:0 0 12px #7b4dffaa}
+.xst em{font-style:normal;font-size:12.5px;font-weight:700;color:#ffffff60;transition:color .3s}.xst .act em{color:#fff}.xst .done em{color:#ffffffb0}.xst .act .sb{box-shadow:0 0 0 1px #7b4dff88}
+.ux3 .xh{margin:18px 0 0;color:#ffffff70;font-size:13px}
+@media (prefers-reduced-motion:reduce){#upd.u3 .usheet,#upd.u3 .ucnt,#upd.u3 .upill{animation:none!important}#upd.u3 .upill{display:none}.lqw .w,.lqb i{animation:none!important}}
 </style>
 <!--PWA-->
 </head>
@@ -2168,27 +2215,40 @@ function newsDlg(){document.querySelectorAll('.modal').forEach(x=>x.remove());
  <div class="nl">${NEWS.map(([i,t,d],k)=>`<div class="ni" style="--i:${k}"><span class="nb">${ic(i,22)}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join('')}</div>
  <div class="r" style="justify-content:flex-end"><button class="btn" data-x>¡Vamos!</button></div></div>`);
  store.set('seen',BUILD);m.querySelector('.btn').focus()}
-function updBanner(onGo){if($('#upd'))return;const d=document.createElement('div');d.id='upd';d.className='upd2';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Actualización disponible');
- d.innerHTML=`<div class="uback"></div><div class="usheet"><div class="uglow"></div><span class="ugrab"></span>
- <div class="uhead"><div class="ulogo"><span class="uhalo"></span>${LOGO(68)}</div><div class="uht"><small>Actualización disponible</small><h3>Nueva versión de HASH</h3><div class="uvers"><span class="v0">${APPV}</span><span class="va">${ic('arr',16)}</span><span class="v1">…</span></div></div></div>
- <div class="unt">Novedades</div><ul class="unotes"><li class="sk"></li><li class="sk"></li><li class="sk"></li></ul>
+function odo(a,b){const A=String(a).split('.'),B=String(b).split('.');let h='';B.forEach((y,k)=>{const x=A[k]??y;if(k)h+=`<span class="odc st"><span class="ods"><i>.</i></span></span>`;
+  if(x!==y&&/^\d+$/.test(x)&&/^\d+$/.test(y)&&+y>+x&&+y-+x<=12){const seq=[];for(let n=+x;n<=+y;n++)seq.push(n);h+=`<span class="odc" style="--n:${seq.length-1};--k:${k}"><span class="ods">${seq.map(v=>`<i>${v}</i>`).join('')}</span></span>`}
+  else if(x!==y)h+=`<span class="odc" style="--n:1;--k:${k}"><span class="ods"><i>${esc(x)}</i><i>${esc(y)}</i></span></span>`;
+  else h+=`<span class="odc st"><span class="ods"><i>${esc(y)}</i></span></span>`});return h}
+function updBanner(onGo){if($('#upd'))return;const d=document.createElement('div');d.id='upd';d.className='upd2 u3';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Actualización disponible');
+ d.innerHTML=`<div class="uback"></div><div class="usheet"><div class="uglow"></div>
+ <div class="upill"><span class="upl">${LOGO(26)}</span><b>Actualización</b></div>
+ <div class="ucnt"><div class="uorb"><span class="uor"><i></i><i></i><i></i><i></i></span><span class="uhalo"></span>${LOGO(78)}</div>
+ <small class="uk">Nueva versión disponible</small><div class="uodo" aria-live="polite">${odo(APPV,APPV)}</div><div class="ufrom">Ahora tienes la <b>${APPV}</b></div>
+ <ul class="unotes"><li class="sk"></li><li class="sk"></li><li class="sk"></li></ul>
  <div class="ubt"><button class="btn g ulater">Más tarde</button><button class="btn ugo">${ic('bolt',18)}Actualizar ahora</button></div>
- <p class="usz">${ic('check',14)}Tarda unos segundos · tu música, listas y ajustes se conservan</p></div>`;
- document.body.append(d);let nv='';const close=()=>{d.classList.add('bye');setTimeout(()=>d.remove(),450)};
+ <p class="usz">${ic('check',14)}Tarda unos segundos · tu música, listas y ajustes se conservan</p></div></div>`;
+ document.body.append(d);let nv='';const close=()=>{d.classList.add('bye');setTimeout(()=>d.remove(),500)};
  const gen=[['star','Mejoras de diseño','Pantallas más limpias y animaciones más suaves.'],['bolt','Más rápida','Optimizaciones para que todo vaya más fluido.'],['check','Arreglos','Corrección de fallos encontrados en la versión anterior.']];
  const paintN=list=>{d.querySelector('.unotes').innerHTML=list.map(([i,t,x],k)=>`<li style="--i:${k}"><span class="ni2">${ic(i in I?i:'check',18)}</span><span><b>${esc(t)}</b><em>${esc(x)}</em></span></li>`).join('')};
- fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{nv=j.v||'';d.querySelector('.v1').textContent=nv||'nueva';paintN(Array.isArray(j.notes)&&j.notes.length?j.notes:gen)}).catch(()=>{d.querySelector('.v1').textContent='nueva';paintN(gen)});
+ const setV=v=>{const o=d.querySelector('.uodo');o.innerHTML=odo(APPV,v);setTimeout(()=>o.classList.add('go'),reduce?0:1150)};
+ fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{nv=j.v||'';setV(nv||APPV);paintN(Array.isArray(j.notes)&&j.notes.length?j.notes:gen)}).catch(()=>{setV(APPV);paintN(gen)});
  d.querySelector('.uback').onclick=close;d.querySelector('.ulater').onclick=close;d.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
- d.querySelector('.ugo').onclick=()=>{close();updInstall(nv,onGo)};setTimeout(()=>d.querySelector('.ugo')?.focus({preventScroll:true}),400)}
-function updInstall(nv,onGo){const o=document.createElement('div');o.id='updx';o.setAttribute('role','status');o.setAttribute('aria-live','polite');
- const steps=[['Descargando la nueva versión',0],['Preparando portadas e iconos',45],['Instalando',80],['Reiniciando HASH',97]];
- o.innerHTML=`<div class="ibg"><i></i><i></i><i></i></div><div class="uxc"><div class="uxl"><svg class="iring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle class="ifg" cx="60" cy="60" r="56" pathLength="100"/></svg>${LOGO(110)}</div><small>Actualizando</small><h2>HASH</h2><div class="uvers"><span class="v0">${APPV}</span><span class="va">${ic('arr',16)}</span><span class="v1">${esc(nv||'nueva')}</span></div><div class="uxp"><b>0</b><span>%</span></div><ul class="uxs">${steps.map(([n],k)=>`<li data-k="${k}"><span class="ck"></span>${n}</li>`).join('')}</ul><p>No cierres la app, tardará solo unos segundos.</p></div>`;
- document.body.append(o);const ring=o.querySelector('.ifg'),pc=o.querySelector('.uxp b'),li=[...o.querySelectorAll('.uxs li')];let shown=0,target=4;
- const tick=()=>{shown+=Math.max(.35,(target-shown)*.08);if(shown>target)shown=target;ring.style.strokeDashoffset=100-shown;pc.textContent=Math.floor(shown);li.forEach((l,k)=>{const a=steps[k][1],b=steps[k+1]?.[1]??101;l.className=shown>=b?'done':shown>=a?'act':''});if(shown<100)requestAnimationFrame(tick);else{li.forEach(l=>l.className='done');o.classList.add('fin');o.querySelector('small').textContent='¡Listo! Reiniciando HASH…';try{confetti(150)}catch{}}};requestAnimationFrame(tick);
+ d.querySelector('.ugo').onclick=()=>{close();updInstall(nv,onGo)};setTimeout(()=>d.querySelector('.ugo')?.focus({preventScroll:true}),900)}
+function updInstall(nv,onGo){const o=document.createElement('div');o.id='updx';o.className='x3';o.setAttribute('role','status');o.setAttribute('aria-live','polite');
+ const steps=[['Descargar',0],['Portadas',45],['Instalar',80],['Reiniciar',97]];
+ const wave=`<svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q50 2 100 20 T200 20 T300 20 T400 20 V40 H0Z"/></svg>`;
+ o.innerHTML=`<div class="ibg"><i></i><i></i><i></i></div><div class="ux3">
+ <div class="lq"><div class="lqw"><div class="w w1">${wave}${wave}</div><div class="w w2">${wave}${wave}</div><div class="lqf"></div></div><div class="lqb"><i></i><i></i><i></i><i></i><i></i></div><div class="lqt"><b>0</b><span>%</span></div><span class="lqok">${ic('check',60)}</span><span class="lqr"></span></div>
+ <small class="xk">Actualizando HASH</small><div class="uvers"><span class="v0">${APPV}</span><span class="va">${ic('arr',16)}</span><span class="v1">${esc(nv||'nueva')}</span></div>
+ <div class="xst">${steps.map(([n],k)=>`<div class="st" data-k="${k}"><span class="sb"><i></i></span><em>${n}</em></div>`).join('')}</div>
+ <p class="xh">No cierres la app, tardará solo unos segundos.</p></div>`;
+ document.body.append(o);const lq=o.querySelector('.lq'),pc=o.querySelector('.lqt b'),st=[...o.querySelectorAll('.st')];let shown=0,target=4;
+ const tick=()=>{shown+=Math.max(.3,(target-shown)*.07);if(shown>target)shown=target;lq.style.setProperty('--p',shown.toFixed(1));pc.textContent=Math.floor(shown);
+  st.forEach((e,k)=>{const a=steps[k][1],b=steps[k+1]?.[1]??101;e.classList.toggle('done',shown>=b);e.classList.toggle('act',shown>=a&&shown<b);e.style.setProperty('--sp',Math.max(0,Math.min(1,(shown-a)/(b-a))).toFixed(3))});
+  if(shown<100)requestAnimationFrame(tick);else{st.forEach(e=>{e.className='st done';e.style.setProperty('--sp',1)});o.classList.add('fin');o.querySelector('.xk').textContent='¡Listo! Reiniciando HASH…';o.querySelector('.xh').textContent='Ya tienes la versión '+(nv||'nueva');try{confetti(160)}catch{}}};requestAnimationFrame(tick);
  (async()=>{try{const r=await fetch('./?u='+Date.now(),{cache:'no-store'});const len=+r.headers.get('content-length')||260000;const rd=r.body?.getReader();let got=0;if(rd){for(;;){const{done,value}=await rd.read();if(done)break;got+=value.length;target=Math.min(44,4+got/len*40)}}target=46;
    const ext=['manifest.webmanifest','sw.js','version.json'];let k=0;await Promise.all(ext.map(u=>fetch(u+'?u='+Date.now(),{cache:'no-store'}).catch(()=>{}).finally(()=>{k++;target=46+k/ext.length*32})))}catch{}
-  target=90;await new Promise(r=>setTimeout(r,600));target=100;await new Promise(r=>setTimeout(r,1100));try{if(nv)localStorage.setItem('hash.justUpd',JSON.stringify(nv))}catch{}onGo();setTimeout(()=>location.reload(),2500)})()}
-
+  target=90;await new Promise(r=>setTimeout(r,700));target=100;await new Promise(r=>setTimeout(r,1500));try{if(nv)localStorage.setItem('hash.justUpd',JSON.stringify(nv))}catch{}onGo();setTimeout(()=>location.reload(),2500)})()}
 /* ---------- boot ---------- */
 if(/[?&]test\b/.test(location.search))window.__h={S,load,cur,go,ownTracks,get audio(){return audio},AEL,ANAL,analyze,get FXN(){return FXN},abAct,next,updBanner};
 const hot=window.claude?.hot;
