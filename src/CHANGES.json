@@ -32,5 +32,22 @@
    "Pequeños arreglos",
    "Detalles de diseño pulidos."
   ]
+ ],
+ "1.1.0": [
+  [
+   "queue",
+   "Panel «A continuación» renovado",
+   "Cabecera nueva con el título grande, cuántas canciones quedan y cuánto duran, y botones bien colocados."
+  ],
+  [
+   "star",
+   "Más limpio en móvil y tablet",
+   "El panel de la cola ya no deja ver los controles por detrás, y la barra de progreso de abajo ya no se corta."
+  ],
+  [
+   "check",
+   "Revisión de diseño",
+   "Detalles pulidos en todos los tamaños de pantalla."
+  ]
  ]
 }

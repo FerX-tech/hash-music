@@ -1194,6 +1194,26 @@ body:has(#full.on) .mnav,body:has(#full.on) .bar{visibility:hidden}
 .xst em{font-style:normal;font-size:12.5px;font-weight:700;color:#ffffff60;transition:color .3s}.xst .act em{color:#fff}.xst .done em{color:#ffffffb0}.xst .act .sb{box-shadow:0 0 0 1px #7b4dff88}
 .ux3 .xh{margin:18px 0 0;color:#ffffff70;font-size:13px}
 @media (prefers-reduced-motion:reduce){#upd.u3 .usheet,#upd.u3 .ucnt,#upd.u3 .upill{animation:none!important}#upd.u3 .upill{display:none}.lqw .w,.lqb i{animation:none!important}}
+
+/* --- v30 (1.1.0): drawer header, solid drawer, mobile bar --- */
+html{overflow:hidden;max-width:100%}body{max-width:100vw;overflow:hidden}main,.sec,.band,.cards{min-width:0;max-width:100%}
+@media (max-width:760px){body{grid-template-columns:minmax(0,1fr)!important}main{width:100%}}
+.full.v3 .fq .upn{padding:0!important;overflow:hidden;background:linear-gradient(180deg,rgba(24,22,36,.88),rgba(12,11,20,.94))!important;-webkit-backdrop-filter:blur(30px) saturate(1.6)!important;backdrop-filter:blur(30px) saturate(1.6)!important}
+.fqh{display:flex;align-items:center;gap:8px;padding:16px 14px 12px 18px;border-bottom:1px solid rgba(255,255,255,.08);flex:none}
+.fqt{flex:1;min-width:0}.fqt b{display:block;font:800 18px/1.15 var(--disp);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fqt em{display:block;font-style:normal;font-size:12.5px;color:#ffffff8a;margin-top:3px;font-variant-numeric:tabular-nums}
+.fqa{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;padding:0;color:#ffffffcc;background:rgba(255,255,255,.08);box-shadow:inset 1.4px 1.4px 1px -1px rgba(255,255,255,.8),inset 0 0 0 1px rgba(255,255,255,.1);transition:background .2s,color .2s,transform .35s cubic-bezier(.34,1.6,.64,1)}
+.full.v3 .fq .fqh .fqa{width:38px!important;height:38px!important;display:grid!important;grid-template-columns:none!important;padding:0!important;gap:0!important;border-radius:50%!important;animation:none!important;transform:none;flex:none}
+.full.v3 .fq .fqh .fqa:hover{transform:scale(1.08)}
+.fqa:hover{background:rgba(255,255,255,.16);color:#fff;transform:scale(1.08)}.fqa:active{transform:scale(.9)}.fqa svg{display:block}
+.full.v3 .fq .upl{padding:8px 10px 16px!important;margin:0!important}
+.full.v3 .fq .upl button{padding:8px!important;border-radius:14px}
+.full.v3 .fq .upl button:hover{background:rgba(255,255,255,.08)}
+@media (max-width:900px){.full.v3.qon .dock{opacity:0;pointer-events:none;transform:translateY(20px)}.full.v3 .fq{height:70vh!important}.full.v3 .fq .upn{border-radius:30px!important}}
+@media (max-width:760px){
+ .bar{padding:8px 10px 14px!important;overflow:visible!important}
+ .bar .seek{padding:0 8px;margin-top:2px}
+ .bar .seek input[type=range]{margin:0}
+}
 </style>
 <!--PWA-->
 </head>
@@ -1764,7 +1784,7 @@ function fullPaint(){const t=cur(),f=$('#full');f.classList.add('v2','v3');['cov
   <div class="drow"><div class="btn2 dl"><button class="ib${S.likes.has(t.id)?' on':''}" data-act="likecur" aria-label="Me gusta">${ic(S.likes.has(t.id)?'heartF':'heart')}</button><button class="ib mkb" data-act="mark" aria-label="Guardar este momento" title="Guardar este momento">${ic('star')}</button><button class="ib abb" data-act="ab" aria-label="Bucle A-B" title="Repetir un trozo: marca A y luego B">A·B</button></div>
   <div class="btns"><button class="ib dot i-shuf" data-act="shufbar" aria-label="Aleatorio"></button><button class="ib i-prev" data-act="prev" aria-label="Anterior"></button><button class="pp btn-play" data-act="toggle" data-s="32" aria-label="Reproducir"></button><button class="ib i-next" data-act="next" aria-label="Siguiente"></button><button class="ib dot i-rep" data-act="rep" aria-label="Repetir"></button></div>
   <div class="btn2 dr"><label class="fvolw" title="Volumen">${ic('vol',20)}<input type="range" class="fvol" min="0" max="100" value="${Math.round(S.vol*100)}" aria-label="Volumen"></label><button class="ib" data-act="fx" aria-label="Efectos y sonido">${ic('wave')}</button><button class="ib fqb" data-act="fullq" aria-label="A continuación" title="A continuación">${ic('queue')}${nxAll.length?`<span class="qn">${nxAll.length>99?'99+':nxAll.length}</span>`:''}</button></div></div></div>
-  <aside class="fq" aria-label="A continuación"><div class="upn"><small><span class="fqt">A continuación · ${nxAll.length} canci${nxAll.length===1?'ón':'ones'}</span><button class="ib fqs" data-act="qsave" aria-label="Guardar la cola como lista" title="Guardar la cola como lista">${ic('save',16)}</button><button class="ib" data-act="fullq" aria-label="Cerrar lista">${ic('close',18)}</button></small><div class="upl">${nx.length?nx.map((x,k)=>{const n=T(x.id);return `<button data-act="${x.a}" data-k="${x.k}" style="--i:${Math.min(k,8)}"><span class="lc">${tCover(n)}</span><span style="min-width:0"><b>${esc(n.title)}</b><em>${esc(n.artist)}</em></span><span class="d">${fmt(n.dur)}</span></button>`}).join(''):'<p class="fqe">No hay más canciones en la cola. Con la Radio activada, HASH seguirá con música parecida.</p>'}</div></div></aside>
+  <aside class="fq" aria-label="A continuación"><div class="upn"><div class="fqh"><div class="fqt"><b>A continuación</b><em>${nxAll.length} canci${nxAll.length===1?'ón':'ones'}${nxAll.length?' · '+totalDur(nxAll.map(x=>x.id)):''}</em></div><button class="fqa" data-act="qsave" aria-label="Guardar la cola como lista" title="Guardar la cola como lista">${ic('save',17)}</button><button class="fqa" data-act="fullq" aria-label="Cerrar lista" title="Cerrar">${ic('close',18)}</button></div><div class="upl">${nx.length?nx.map((x,k)=>{const n=T(x.id);return `<button data-act="${x.a}" data-k="${x.k}" style="--i:${Math.min(k,8)}"><span class="lc">${tCover(n)}</span><span style="min-width:0"><b>${esc(n.title)}</b><em>${esc(n.artist)}</em></span><span class="d">${fmt(n.dur)}</span></button>`}).join(''):'<p class="fqe">No hay más canciones en la cola. Con la Radio activada, HASH seguirá con música parecida.</p>'}</div></div></aside>
   <canvas class="viz"></canvas>`})():'<div class="empty"><h3>No suena nada</h3></div>');
   wireSeek();viz();markLoaded(f);paint();fullWire();fxChip();bpmPaint();setTimeout(()=>{abPaint();markPaint()},60);if(img)baked(img).then(u=>{if(fullId!==t?.id)return;f.querySelectorAll('.fbg,.halo img').forEach(e=>e.src=u)})}}
 function fullWire(){{const st=document.querySelector('#full .stage'),sp=document.querySelector('#full .spin');if(st&&sp&&!reduce&&matchMedia('(hover:hover)').matches){let rq=0,ev;st.onpointermove=e=>{ev=e;if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const r=st.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;st.style.setProperty('--tx',(x*14).toFixed(2)+'deg');st.style.setProperty('--ty',(-y*10).toFixed(2)+'deg');st.style.setProperty('--px',(x*-18).toFixed(1)+'px')})};st.onpointerleave=()=>{st.style.setProperty('--tx','0deg');st.style.setProperty('--ty','0deg');st.style.setProperty('--px','0px')}}}
