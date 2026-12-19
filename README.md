@@ -4,6 +4,8 @@ Reproductor de música al estilo Spotify con toda la discografía de Claptone (2
 
 **Web:** https://ferx-tech.github.io/hash-music/
 
+**Versión actual:** 1.0.0
+
 ## Cómo se usa
 
 1. Abre la web (o instálala: en el móvil, «Añadir a pantalla de inicio»).
