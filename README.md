@@ -18,6 +18,14 @@ Las canciones que todavía no tienes aparecen atenuadas en el catálogo.
 - **App instalable:** en el móvil, «Añadir a pantalla de inicio» la instala como app. Tus archivos siguen sonando con la pantalla bloqueada y se controlan desde la pantalla de bloqueo. En iPhone, activa *Sonido → Priorizar segundo plano*.
 - **Radio HASH:** cuando se acaba la cola, sigue sonando música parecida (botón «Radio» en la cola).
 
+## Funciones que no tiene Spotify
+
+- **Efectos de sonido:** Slowed + reverb, Nightcore, Audio 8D (el sonido gira a tu alrededor), En directo y velocidad libre, con o sin mantener el tono.
+- **Volumen nivelado:** todas las canciones suenan igual de fuerte.
+- **Saltar silencios:** se salta el silencio del principio y del final de tus canciones.
+- **Bucle A-B:** en pantalla completa, marca A y B para repetir un trozo.
+- **BPM:** HASH calcula el ritmo de tus canciones, lo muestra, permite ordenar por BPM y la Radio prefiere canciones de ritmo parecido.
+
 ## Qué incluye
 
 - Inicio, búsqueda, biblioteca, página del artista con discografía por años, álbumes y mixes automáticos.
