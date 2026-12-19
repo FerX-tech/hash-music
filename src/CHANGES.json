@@ -1,0 +1,7 @@
+{
+ "1.0.8": [
+  ["sliders","Controles con más espacio","La base de la pantalla completa ya no va apretada: cada botón tiene su sitio y el mini reproductor pasa a la parte de arriba."],
+  ["bolt","Actualizaciones más bonitas","Antes de actualizar ves qué trae la nueva versión, y la instalación muestra cada paso con su porcentaje."],
+  ["check","Fallos de diseño arreglados","Revisión completa en ordenador, portátil, tablet y móvil."]
+ ]
+}

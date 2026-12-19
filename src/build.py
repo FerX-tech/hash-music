@@ -18,7 +18,8 @@ json.dump(m,open('web/manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 sw=open('web/sw.js').read()
 import re
 sw=re.sub(r"const V='[^']*';",f"const V='hash-{V}';",sw);open('web/sw.js','w').write(sw)
-json.dump({'v':V},open('web/version.json','w'))
+N=json.load(open('CHANGES.json')).get(V,[]) if os.path.exists('CHANGES.json') else []
+json.dump({'v':V,'notes':N},open('web/version.json','w'),ensure_ascii=False)
 if os.path.exists('web/img'):shutil.rmtree('web/img')
 shutil.copytree('img','web/img')
 print('built',V)
