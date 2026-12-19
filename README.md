@@ -16,7 +16,6 @@ Las canciones que todavía no tienes aparecen atenuadas en el catálogo.
 
 - **Tu música:** arrastra tus MP3 a la ventana. HASH lee sus etiquetas y portadas, y los une solos a la canción de Claptone que corresponde (eligiendo la versión por su duración). Las demás aparecen como canciones nuevas. Se guardan solo en tu navegador.
 - **App instalable:** en el móvil, «Añadir a pantalla de inicio» la instala como app. Tus archivos siguen sonando con la pantalla bloqueada y se controlan desde la pantalla de bloqueo. En iPhone, activa *Sonido → Priorizar segundo plano*.
-- **Niveles, rachas y 17 logros:** ganas XP al escuchar y desbloqueas logros. Están en *Tu actividad*.
 - **Radio HASH:** cuando se acaba la cola, sigue sonando música parecida (botón «Radio» en la cola).
 
 ## Qué incluye

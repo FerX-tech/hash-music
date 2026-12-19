@@ -510,6 +510,31 @@ body.playing .logo .eqm i{animation-play-state:running}
 @media (max-width:760px){.cont{grid-template-columns:72px minmax(0,1fr) 48px}.cont .lc{width:72px;height:72px}.cont .pb{width:48px;height:48px}.abn{min-height:120px;padding:18px}.abn img{width:75%}}
 @media (max-width:760px){.full .disc{width:min(100%,58vh);justify-self:center;margin:0}}
 @media (prefers-reduced-motion:reduce){.wel .wbg,.wtx h1,.wst span,.cont,.quick button,.cards .card,.prog i{animation:none}}
+
+/* --- v9 --- */
+.lvl,.achpop,.lvlpop{display:none!important}
+.snp{margin:10px 14px 0;display:none}.snp.on{display:block;animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+.snp>button{display:block;width:100%;text-align:left;border-radius:14px;overflow:hidden;background:#ffffff08;border:1px solid #ffffff10;transition:border-color .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.snp>button:hover{transform:translateY(-2px);border-color:hsl(var(--hue) 90% 65%/.45)}
+.snp>button{display:grid!important;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:0}.snp .lc{display:block;width:56px;height:56px;margin:8px;border-radius:8px;box-shadow:0 6px 16px #0008}.snp .sx{padding:8px 12px 8px 16px!important}
+@media (min-height:1000px){.snp>button{grid-template-columns:1fr}.snp .lc{width:auto;height:auto;aspect-ratio:1;margin:0;border-radius:0;box-shadow:none}.snp .sx{padding:10px 12px 12px!important}}.snp .lc img{transition:transform 8s linear}.snp.pl .lc img{transform:scale(1.12)}
+.snp .sx{display:block;padding:10px 12px 12px}.snp small{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:hsl(var(--hue) 100% 75%)}
+.snp b{display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.snp em{display:block;font-style:normal;color:var(--mut);font-size:13px}
+.eqs2{display:inline-flex;gap:2px;align-items:flex-end;height:10px}.eqs2 i{width:2px;height:3px;background:currentColor;border-radius:1px}.snp.pl .eqs2 i{animation:eqb2 .9s ease-in-out infinite}.snp.pl .eqs2 i:nth-child(2){animation-delay:-.3s}.snp.pl .eqs2 i:nth-child(3){animation-delay:-.6s}
+@keyframes eqb2{0%,100%{height:3px}50%{height:10px}}
+.side .addm{margin-top:10px}
+.card .art,.hero .art,.cont .lc{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;will-change:transform}
+.tilt{position:relative;box-shadow:0 22px 50px #000b!important}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx) var(--gy),#ffffff2e,transparent 55%)}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.bar .seek input[type=range]::-webkit-slider-runnable-track,.full .seek input[type=range]::-webkit-slider-runnable-track{height:5px;background:linear-gradient(90deg,#ff3d6e,hsl(var(--hue) 95% 65%) var(--p),#ffffff26 var(--p))}
+.bar .seek input[type=range]{filter:drop-shadow(0 0 6px hsl(var(--hue) 95% 60%/.55))}
+.bar .seek input[type=range]::-webkit-slider-thumb{opacity:1;width:12px;height:12px;margin-top:-3.5px;background:#fff;box-shadow:0 0 0 4px hsl(var(--hue) 95% 60%/.35)}
+.row{transition:background .2s,transform .2s}.row:hover{transform:translateX(3px)}
+.row.cur .lc{box-shadow:0 0 0 2px var(--acc),0 6px 18px hsl(var(--hue) 90% 55%/.5)}
+.sec h2{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.snp.on,.sec h2{animation:none}.row:hover{transform:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f0f12"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="HASH"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -517,10 +542,10 @@ body.playing .logo .eqm i{animation-play-state:running}
 <aside class="side" aria-label="Navegación">
  <div class="logo" id="logo"></div>
  <nav class="nav" id="nav"></nav>
- <div class="lvl" id="lvl"></div>
  <div class="sh"><span>Tu biblioteca</span><button id="newpl" title="Crear lista" aria-label="Crear lista"></button></div>
  <div class="chips" id="chips"></div>
  <div class="lists" id="lists"></div>
+ <div class="snp" id="snp"></div>
  <button class="addm" id="addm"></button>
 </aside>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d6e"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs></svg>
@@ -741,7 +766,7 @@ let ac,an,tok=0,eqN=null,lastT=0,heard=0,counted=false,svc=0;
 const applyEQ=()=>{if(eqN)['b','m','t'].forEach((k,i)=>eqN[i].gain.value=S.eq[k])};
 function ensureAC(){if(ac){ac.resume?.();return}if(S.bg)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaElementSource(AEL);an=ac.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.8;eqN=[['lowshelf',110],['peaking',1000],['highshelf',7000]].map(([ty,f])=>{const b=ac.createBiquadFilter();b.type=ty;b.frequency.value=f;if(ty==='peaking')b.Q.value=.9;return b});src.connect(eqN[0]);eqN[0].connect(eqN[1]);eqN[1].connect(eqN[2]);eqN[2].connect(an);an.connect(ac.destination);applyEQ()}catch{ac=null;an=null}}
 async function load(autoplay=true,at=0){
- const t=cur();if(!t)return;const my=++tok;heard=0;counted=false;lastT=at||0;S.loading=true;document.body.classList.add('loading');setHue(t.hue??340);{const sI=tImg(t),bb=$('#barbg');if(sI){if(bb.getAttribute('src')!==sI){bb.classList.remove('ld');bb.src=sI}bb.hidden=false;domColor(sI).then(c=>{if(c&&cur()===t)setHue(Math.round(c[0]))})}else bb.hidden=true}paint();
+ const t=cur();snpId=null;setTimeout(snpPaint,0);if(!t)return;const my=++tok;heard=0;counted=false;lastT=at||0;S.loading=true;document.body.classList.add('loading');setHue(t.hue??340);{const sI=tImg(t),bb=$('#barbg');if(sI){if(bb.getAttribute('src')!==sI){bb.classList.remove('ld');bb.src=sI}bb.hidden=false;domColor(sI).then(c=>{if(c&&cur()===t)setHue(Math.round(c[0]))})}else bb.hidden=true}paint();
  if(WEB&&t.dz&&!t.blob)return loadYT(t,my,autoplay,at);
  if(ENG==='y'){ytStop();ENG='a';emit('pause')}
  let u;try{u=await srcFor(t)}catch{toast('No se pudo cargar la canción');S.loading=false;document.body.classList.remove('loading');paint();return}
@@ -913,20 +938,20 @@ const views={
   const ownAlb=ALB.map(a=>({a,n:a.ids.filter(i=>T(i)?.blob).length})).filter(x=>x.n).sort((x,y)=>y.n/y.a.ids.length-x.n/x.a.ids.length||y.n-x.n);
   const top=Object.entries(S.plays).filter(([i])=>playable(T(i))).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([i])=>i);
   const recent=S.recent.filter(i=>playable(T(i))).slice(0,6),haveC=catTracks.filter(t=>t.blob).length;
-  const L=lvlInfo(xpNow()),st=streak();
+  const mins=Math.round(S.secs/60),plays=Object.values(S.plays).reduce((a,b)=>a+b,0);
   return topbar()+`<section class="wel" data-title="Inicio">${li?`<img class="wbg" src="${esc(li)}" alt="">`:''}<div class="wglow"></div>
   <div class="wtx"><small>${now.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</small><h1>${greet}</h1>
-  <div class="wst"><span>${ic('note',16)}<b>${own.length}</b> canciones tuyas</span><span>${ic('star',16)}Nivel <b>${L.n}</b> · ${esc(L.name)}</span><span class="${st?'hot':''}">${ic('flame',16)}<b>${st}</b> día${st===1?'':'s'} de racha</span></div></div>
+  <div class="wst"><span>${ic('note',16)}<b>${own.length}</b> canciones tuyas</span>${mins?`<span>${ic('clock',16)}<b>${fmtNum(mins)}</b> min escuchados</span>`:''}<span>${ic('disc',16)}<b>${ownAlb.length}</b> lanzamientos</span></div></div>
   ${last?`<button class="cont${on?' on':''}" data-act="cont"><span class="lc">${tCover(last)}</span><span class="cx"><small>${c?(on?'Sonando ahora':'En pausa'):'Sigue escuchando'}</small><b>${esc(last.title)}</b><em>${esc(last.artist)}</em></span><span class="pb">${ic(on?'pause':'play',26)}</span><span class="eqb"><i></i><i></i><i></i><i></i></span></button>`:
   `<div class="cont em"><span class="cx"><small>Empieza aquí</small><b>Trae tu música</b><em>Arrastra tus archivos a la ventana o elige una carpeta. HASH los reconoce y los guarda dentro de la app.</em></span><span class="r2"><button class="btn" data-act="upload">${ic('upload',18)}Archivos</button><button class="btn g" data-act="updir">Carpeta</button></span></div>`}
   </section><div class="band" style="--hh:${c?.hue??340}"><div style="height:8px"></div>`+
-  `<div class="sec"><div class="quick">${[{k:'mine',n:'Tu música',a:`<span class="qi0" style="--g1:#ffb347;--g2:#ff3d6e">${ic('note',24)}</span>`},{k:'liked',n:'Me gusta',a:likedArt(24)},{k:'artist',n:CAT.artist,a:artistArt()},{k:'stats',n:'Logros y actividad',a:`<span class="qi0" style="--g1:#7c5cff;--g2:#241a5c">${ic('trophy',24)}</span>`}].map((x,k)=>`<button data-go="${x.k}" style="--i:${k}"><span class="lc">${x.a}</span><span>${esc(x.n)}</span></button>`).join('')}</div></div>`+
+  `<div class="sec"><div class="quick">${[{k:'mine',n:'Tu música',a:`<span class="qi0" style="--g1:#ffb347;--g2:#ff3d6e">${ic('note',24)}</span>`},{k:'liked',n:'Me gusta',a:likedArt(24)},{k:'artist',n:CAT.artist,a:artistArt()},{k:'stats',n:'Tu actividad',a:`<span class="qi0" style="--g1:#7c5cff;--g2:#241a5c">${ic('chart',24)}</span>`}].map((x,k)=>`<button data-go="${x.k}" style="--i:${k}"><span class="lc">${x.a}</span><span>${esc(x.n)}</span></button>`).join('')}</div></div>`+
   (own.length?`<div class="sec"><div class="sh2"><h2>Tu música</h2><button data-go="mine">Mostrar todo</button></div><div class="cards one lgc">${own.slice(0,14).map((t,k)=>`<div class="card own${cur()?.id===t.id?' now':''}" style="--i:${k}"><button class="go" data-act="ownplay" data-k="${k}"><div class="art">${tCover(t)}<span class="pl">${ic(cur()?.id===t.id&&!audio.paused?'pause':'play',22)}</span></div><b>${esc(t.title)}</b><small>${esc(t.alb?t.album:t.artist)}</small></button></div>`).join('')}</div></div>`:'')+
   (top.length?`<div class="sec"><h2 style="margin-bottom:14px">Lo que más escuchas</h2><div class="pop">${rows(top,'top',false)}</div></div>`:'')+
   (ownAlb.length?`<div class="sec"><div class="sh2"><h2>Tus álbumes</h2><button data-go="artist" data-id="disc">Discografía</button></div><div class="cards one">${ownAlb.slice(0,12).map(({a,n},k)=>`<div class="card alb" style="--i:${k}"><button class="go" data-go="album" data-id="${esc(a.key)}"><div class="art">${aCover(a)}<span class="prog"><i style="width:${Math.round(n/a.ids.length*100)}%"></i></span></div><b>${esc(a.title)}</b><small>Tienes ${n} de ${a.ids.length}</small></button></div>`).join('')}</div></div>`:'')+
   `<div class="sec"><button class="abn" data-go="artist">${ARTIMG?`<img src="${ARTIMG}" alt="" loading="lazy">`:''}<span class="ab0"><small>Artista</small><b>${esc(CAT.artist)}</b><em>Tienes ${haveC} de ${catTracks.length} canciones · ${ALB.length} lanzamientos</em></span><span class="ab1">${ic('arr',22)}</span></button></div>`+
   (recent.length?`<div class="sec"><h2 style="margin-bottom:14px">Escuchado recientemente</h2>${rows(recent,'recent')}</div>`:'')+
-  (!WEB&&ACC.st!=='in'?`<div class="cta"><div><b>Guarda tu progreso en tu cuenta</b>Inicia sesión con Claude y tus favoritas, listas, niveles y logros te seguirán a cualquier dispositivo.</div><button class="btn" data-act="login">Iniciar sesión</button></div>`:'')+
+  (!WEB&&ACC.st!=='in'?`<div class="cta"><div><b>Guarda tu progreso en tu cuenta</b>Inicia sesión con Claude y tus favoritas, listas y estadísticas te seguirán a cualquier dispositivo.</div><button class="btn" data-act="login">Iniciar sesión</button></div>`:'')+
   `<div class="sec"><div class="sh2"><h2>Tus listas</h2></div><div class="cards one">${S.lists.map(p=>`<div class="card"><button class="go" data-go="list" data-id="${esc(p.id)}"><div class="art">${plCover(p)}</div><b>${esc(p.name)}</b><small>${p.ids.filter(i=>playable(T(i))).length} de ${p.ids.filter(T).length} disponibles</small></button></div>`).join('')}</div></div>`+
   note()+`</div>`},
  artist(){const pop=popular(),ids=pop.map(t=>t.id);ctxs.artist=ids;const tab=S.dtab,list=ALB.filter(a=>tab==='all'||a.type===tab||(tab==='single'&&a.type==='ep')).sort((a,b)=>String(b.date||b.year).localeCompare(String(a.date||a.year)));
@@ -949,8 +974,8 @@ const views={
  stats(){const pl=Object.entries(S.plays).filter(([i])=>T(i)).sort((a,b)=>b[1]-a[1]),tot=pl.reduce((a,[,n])=>a+n,0),top=pl.slice(0,10),mx=top[0]?.[1]||1;
   const al={};pl.forEach(([i,n])=>{const a=albOf(T(i));if(a)al[a.key]=(al[a.key]||0)+n});const all=albums(),ta=Object.entries(al).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k])=>all.find(a=>a.key===k)).filter(Boolean);
   ctxs.stats=top.map(([i])=>i);
-  return topbar()+`<section class="hero" style="--hh:255" data-title="Tu actividad"><canvas class="viz"></canvas><div class="art"><span style="width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#7c5cff,#241a5c);color:#fff">${ic('chart',80)}</span></div><div class="meta"><div class="k">En este navegador</div><h1>Tu actividad</h1><p>Tu nivel, tus logros y lo que más escuchas</p></div></section><div class="band" style="--hh:255"><div style="height:16px"></div>`+achView()+
-  `<div class="sec"><h2 style="margin-bottom:14px">Tus números</h2></div><div class="big3"><div><b>${fmtNum(tot)}</b>reproducciones</div><div><b>${fmtNum(Math.round(S.secs/60))}</b>minutos escuchados</div><div><b>${pl.length}</b>canciones distintas</div><div><b>${[...S.likes].filter(T).length}</b>favoritas</div></div>`+
+  return topbar()+`<section class="hero" style="--hh:255" data-title="Tu actividad"><canvas class="viz"></canvas><div class="art"><span style="width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,#7c5cff,#241a5c);color:#fff">${ic('chart',80)}</span></div><div class="meta"><div class="k">En este navegador</div><h1>Tu actividad</h1><p>Lo que más escuchas en HASH</p></div></section><div class="band" style="--hh:255"><div style="height:16px"></div>`+
+  `<div class="big3"><div><b>${fmtNum(tot)}</b>reproducciones</div><div><b>${fmtNum(Math.round(S.secs/60))}</b>minutos escuchados</div><div><b>${pl.length}</b>canciones distintas</div><div><b>${[...S.likes].filter(T).length}</b>favoritas</div></div>`+
   (top.length?`<div class="sec"><h2 style="margin-bottom:10px">Tus canciones más escuchadas</h2><div class="bars">${top.map(([i,n],k)=>{const t=T(i);return `<button data-act="statplay" data-k="${k}"><span class="c">${k+1}</span><span class="lc">${tCover(t)}</span><span style="min-width:0"><b>${esc(t.title)}</b><span class="tr"><i style="width:${n/mx*100}%"></i></span></span><span class="c">${n} ${n===1?'vez':'veces'}</span></button>`}).join('')}</div></div>`+(ta.length?`<div class="sec"><h2 style="margin-bottom:14px">Tus álbumes y singles</h2><div class="cards">${ta.map(a=>card(a)).join('')}</div></div>`:''):`<div class="empty"><h3>Todavía no hay datos</h3>Escucha al menos 30 segundos de una canción y aparecerá aquí.</div>`)+
   `<p class="note">Cuenta una reproducción al escuchar 30 segundos (o la mitad de una canción corta). Los datos solo se guardan en este navegador.</p></div>`},
  mix(){const m=MIXES.find(x=>x[0]===S.view.id);if(!m)return views.home();const ids=mixIds(m[0]);
@@ -983,7 +1008,7 @@ function fitH(){document.querySelectorAll('.hero h1').forEach(h=>{h.style.fontSi
 const fitRO=new ResizeObserver(()=>fitH());fitRO.observe(main);
 function onScroll(){const top=$('#top');if(!top)return;const y=main.scrollTop;top.style.setProperty('--ta',Math.min(100,y/2.4)+'%');top.classList.toggle('sc',y>260);const h=main.querySelector('.hero');if(h&&y<700){h.style.setProperty('--py',(y*.35).toFixed(1)+'px');h.style.setProperty('--fo',Math.max(0,1-y/320).toFixed(3))}}
 main.addEventListener('scroll',()=>{onScroll();closeMenu()},{passive:true});
-function side(){lvlPaint();
+function side(){snpPaint();
  const nv=[['home','Inicio','home'],['search','Buscar','search'],['library','Biblioteca','lib']];
  $('#nav').innerHTML=[...nv,['stats','Tu actividad','chart']].map(([k,n,i])=>`<button data-go="${k}" class="${S.view.k===k?'on':''}">${ic(i)}<span>${n}</span></button>`).join('');
  $('#mnav').innerHTML=nv.map(([k,n,i])=>`<button data-go="${k}" class="${S.view.k===k?'on':''}">${ic(i)}<span>${n}</span></button>`).join('')+`<button data-go="artist" class="${S.view.k==='artist'?'on':''}">${ic('user')}<span>Claptone</span></button>`;
@@ -1060,27 +1085,36 @@ const LVLN=['Oyente','Fan','Clubber','Raver','Selector','Selector','DJ residente
 function xpNow(){const s=sstat();return s.tot*10+Math.floor(s.min)*2+s.likes*3+Object.keys(S.ach).length*50+S.days.length*15}
 function lvlInfo(xp){const need=n=>50*n*(n+1);let n=1;while(xp>=need(n))n++;const a=need(n-1),b=need(n);return{n,xp,a,b,pct:(xp-a)/(b-a),name:LVLN[Math.min(n-1,LVLN.length-1)]}}
 function achInit(){if(!store.get('achInit',0)){const s=sstat();ACH.forEach(([id,,,,ok])=>{if(ok(s)&&!S.ach[id])S.ach[id]=Date.now()});store.set('achInit',1);store.set('lvl',lvlInfo(xpNow()).n);saveLocal()}}
-function checkAch(){if(!store.get('achInit',0))return achInit();const s=sstat(),nw=[];ACH.forEach(a=>{if(!S.ach[a[0]]&&a[4](s)){S.ach[a[0]]=Date.now();nw.push(a)}});
- const L=lvlInfo(xpNow()),old=store.get('lvl',1);if(nw.length){saveLocal();schedulePush()}
- nw.forEach((a,k)=>setTimeout(()=>achPop(a),k*2600));if(L.n>old){store.set('lvl',L.n);setTimeout(()=>lvlPop(L),nw.length*2600)}else if(L.n<old)store.set('lvl',L.n);
- lvlPaint();if(nw.length&&S.view.k==='stats')render(true)}
+function checkAch(){}
 function achPop(a){const d=document.createElement('div');d.className='achpop';d.setAttribute('role','status');d.innerHTML=`<span class="bd">${ic(a[3],26)}</span><span><small>Logro desbloqueado · +50 XP</small><b>${esc(a[1])}</b><em>${esc(a[2])}</em></span>`;document.body.append(d);confetti(40,d);setTimeout(()=>d.classList.add('out'),3000);setTimeout(()=>d.remove(),3500)}
 function lvlPop(L){const d=document.createElement('div');d.className='achpop lvp';d.setAttribute('role','status');d.innerHTML=`<span class="bd lvn">${L.n}</span><span><small>¡Subes de nivel!</small><b>Nivel ${L.n} · ${esc(L.name)}</b><em>Sigue escuchando para el siguiente</em></span>`;document.body.append(d);confetti(140);setTimeout(()=>d.classList.add('out'),3200);setTimeout(()=>d.remove(),3700)}
 function confetti(n=120,from){if(reduce)return;const c=document.createElement('canvas');c.className='confetti';document.body.append(c);const W=c.width=innerWidth,H=c.height=innerHeight,g=c.getContext('2d'),r=from?.getBoundingClientRect(),ox=r?r.left+r.width/2:W/2,oy=r?r.top+r.height/2:H*.42,hue=+getComputedStyle(document.documentElement).getPropertyValue('--hue')||340;
  const P=Array.from({length:n},()=>({x:ox,y:oy,vx:(Math.random()-.5)*(r?9:16),vy:-Math.random()*(r?7:13)-2,s:4+Math.random()*5,a:Math.random()*6,va:(Math.random()-.5)*.4,h:hue+(Math.random()*120-60)}));const t0=performance.now();
  const st=t=>{const e=(t-t0)/1000;g.clearRect(0,0,W,H);for(const p of P){p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.globalAlpha=Math.max(0,1-e/1.8);g.fillStyle=`hsl(${p.h} 95% 62%)`;g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore()}if(e<1.8)requestAnimationFrame(st);else c.remove()};requestAnimationFrame(st)}
 function ringSvg(p,sz=56){const r=sz/2-4,C=2*Math.PI*r;return `<svg class="rg" viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#ffffff1a" stroke-width="5"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="url(#lvg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg>`}
-function lvlPaint(){const e=$('#lvl');if(!e)return;const L=lvlInfo(xpNow()),st=streak();e.innerHTML=`<button data-go="stats" aria-label="Nivel ${L.n}, ${L.name}. Ver logros"><span class="rgw">${ringSvg(L.pct,48)}<b>${L.n}</b></span><span style="min-width:0"><b>${esc(L.name)}</b><small>${L.xp-L.a} / ${L.b-L.a} XP</small></span><span class="stk${st?' on':''}" title="Racha de días">${ic('flame',16)}${st}</span></button>`}
+function lvlPaint(){}
 function achView(){const L=lvlInfo(xpNow()),st=streak(),got=ACH.filter(a=>S.ach[a[0]]).length;
  return `<div class="sec lvlc"><div class="lv"><span class="rgw lg">${ringSvg(L.pct,132)}<b>${L.n}</b></span><div><small>Nivel ${L.n}</small><h2>${esc(L.name)}</h2><div class="xpb"><i style="width:${Math.round(L.pct*100)}%"></i></div><p>${L.xp-L.a} de ${L.b-L.a} XP para el nivel ${L.n+1}</p></div></div>
  <div class="kp"><div class="k1${st?' hot':''}">${ic('flame',30)}<b>${st}</b><span>día${st===1?'':'s'} de racha</span></div><div class="k1">${ic('trophy',30)}<b>${got}/${ACH.length}</b><span>logros</span></div><div class="k1">${ic('star',30)}<b>${fmtNum(L.xp)}</b><span>XP en total</span></div></div></div>
  <div class="sec"><div class="sh2"><h2>Logros</h2></div><div class="achs">${ACH.map((a,k)=>{const on=S.ach[a[0]];return `<div class="ach${on?' on':''}" style="--i:${k}"><span class="bd">${ic(a[3],26)}</span><b>${esc(a[1])}</b><small>${esc(a[2])}</small>${on?`<em>${new Date(on).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</em>`:'<em>Bloqueado</em>'}</div>`}).join('')}</div>
  <p class="note" style="margin-top:14px">Ganas XP al escuchar (10 por canción, 2 por minuto), con cada favorita, cada día que escuchas y cada logro.</p></div>`}
 
+/* ---------- sidebar now playing ---------- */
+let snpId;function snpPaint(){const e=$('#snp');if(!e)return;const t=cur();e.classList.toggle('on',!!t);e.classList.toggle('pl',!!t&&!audio.paused);
+ if(!t){e.innerHTML='';snpId=null;return}if(snpId===t.id)return;snpId=t.id;
+ e.innerHTML=`<button data-act="full" aria-label="Abrir reproductor: ${esc(t.title)}"><span class="lc">${tCover(t)}</span><span class="sx"><small><span class="eqs2"><i></i><i></i><i></i></span>Sonando</small><b>${esc(t.title)}</b><em>${esc(t.artist)}</em></span></button>`}
+audio.addEventListener('play',()=>snpPaint());audio.addEventListener('pause',()=>snpPaint());
+
 /* ---------- beat glow ---------- */
 let beatR=0;const bd=new Uint8Array(128);
 function beat(){cancelAnimationFrame(beatR);const root=document.documentElement;let sm=0;const st=()=>{if(!an||audio.paused||document.hidden||reduce){root.style.setProperty('--beat',0);return}an.getByteFrequencyData(bd);let v=0;for(let i=1;i<7;i++)v+=bd[i];v=Math.max(0,(v/6/255-.45)*1.8);sm=sm*.6+v*.4;root.style.setProperty('--beat',sm.toFixed(3));beatR=requestAnimationFrame(st)};st()}
 audio.addEventListener('play',()=>setTimeout(beat,60));audio.addEventListener('pause',()=>beat());
+
+/* ---------- micro-interactions ---------- */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(hover:hover)').matches){
+ document.addEventListener('pointermove',e=>{const a=e.target.closest?.('.card .art,.hero .art,.cont .lc');document.querySelectorAll('.tilt').forEach(x=>{if(x!==a){x.classList.remove('tilt');x.style.transform=''}});if(!a)return;const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;a.classList.add('tilt');a.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) scale(1.02)`;a.style.setProperty('--gx',(x+.5)*100+'%');a.style.setProperty('--gy',(y+.5)*100+'%')},{passive:true});
+}
+document.addEventListener('pointerdown',e=>{if(reduce)return;const b=e.target.closest?.('.btn,.pp,.hero .acts .big,.cont .pb,.card .pl,.quick button');if(!b)return;const r=b.getBoundingClientRect(),d=document.createElement('span'),z=Math.max(r.width,r.height)*2;d.className='rip';d.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.append(d);setTimeout(()=>d.remove(),650)},{passive:true});
 
 /* ---------- visualizer ---------- */
 let raf;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const data=new Uint8Array(128);
