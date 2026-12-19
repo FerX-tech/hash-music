@@ -4,7 +4,7 @@ Reproductor de música al estilo Spotify con toda la discografía de Claptone (2
 
 **Web:** https://ferx-tech.github.io/hash-music/
 
-**Versión actual:** 1.0.5
+**Versión actual:** 1.0.6
 
 ## Cómo se usa
 
@@ -27,6 +27,7 @@ Las canciones que todavía no tienes aparecen atenuadas en el catálogo.
 - **Saltar silencios:** se salta el silencio del principio y del final de tus canciones.
 - **Bucle A-B:** en pantalla completa, marca A y B para repetir un trozo.
 - **Seguir donde lo dejaste:** al abrir HASH vuelves a la misma canción, al mismo segundo y con la misma cola.
+- **Mini reproductor flotante:** una ventanita que se queda encima de otras apps (Chrome, Edge o Brave en el ordenador).
 - **Momentos:** guarda los instantes favoritos de cada canción y salta a ellos con un toque.
 - **BPM:** HASH calcula el ritmo de tus canciones, lo muestra, permite ordenar por BPM y la Radio prefiere canciones de ritmo parecido.
 
