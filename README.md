@@ -1,18 +1,16 @@
 # HASH · Música sin límites
 
-Reproductor de música al estilo Spotify con toda la discografía de Claptone (266 canciones, 114 lanzamientos). Las canciones suenan dentro de la app con el reproductor oficial de YouTube.
+Reproductor de música al estilo Spotify con toda la discografía de Claptone (266 canciones, 114 lanzamientos). Tus canciones se guardan dentro de la app y suenan sin conexión.
 
 **Web:** https://ferx-tech.github.io/hash-music/
 
 ## Cómo se usa
 
-1. Abre la web y pulsa cualquier canción de Claptone.
-2. La primera vez, HASH te pide una clave de la **API de datos de YouTube (v3)**. Sirve para encontrar el vídeo oficial de cada canción.
-   - Créala gratis en [Google Cloud Console](https://console.cloud.google.com/apis/credentials): crea un proyecto, activa "YouTube Data API v3" y crea una "Clave de API".
-   - En la clave, en *Restricciones de aplicación*, elige **Sitios web** y añade `https://ferx-tech.github.io/*`, para que nadie más pueda usarla.
-3. La clave se guarda solo en tu navegador. Los vídeos encontrados se recuerdan, así que cada canción se busca una sola vez.
+1. Abre la web (o instálala: en el móvil, «Añadir a pantalla de inicio»).
+2. Pulsa **Añadir música** y elige tus archivos o una carpeta entera.
+3. HASH lee sus etiquetas y portadas, los une a la canción de Claptone que corresponde y los guarda dentro de la app. A partir de ahí suenan sin conexión, sin cuentas y sin ninguna API.
 
-Si una canción encuentra un vídeo equivocado, usa el menú **··· → Elegir otro vídeo…** y pega el enlace correcto de YouTube.
+Las canciones que todavía no tienes aparecen atenuadas en el catálogo.
 
 ## Novedades
 
@@ -20,8 +18,6 @@ Si una canción encuentra un vídeo equivocado, usa el menú **··· → Elegir
 - **App instalable:** en el móvil, «Añadir a pantalla de inicio» la instala como app. Tus archivos siguen sonando con la pantalla bloqueada y se controlan desde la pantalla de bloqueo. En iPhone, activa *Sonido → Priorizar segundo plano*.
 - **Niveles, rachas y 17 logros:** ganas XP al escuchar y desbloqueas logros. Están en *Tu actividad*.
 - **Radio HASH:** cuando se acaba la cola, sigue sonando música parecida (botón «Radio» en la cola).
-
-YouTube no deja reproducir sus vídeos con la pantalla bloqueada sin YouTube Premium, así que eso solo funciona con tus archivos.
 
 ## Qué incluye
 
@@ -36,4 +32,4 @@ YouTube no deja reproducir sus vídeos con la pantalla bloqueada sin YouTube Pre
 - `index.html`: toda la app.
 - `img/`: portadas oficiales y foto del artista.
 
-Datos y portadas del catálogo: API pública de Deezer. Reproducción: reproductor oficial de YouTube.
+Datos y portadas del catálogo: API pública de Deezer.
