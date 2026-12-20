@@ -83,5 +83,22 @@
    "Arreglos de diseño",
    "Los controles de pantalla completa ya no desaparecen al abrirla y los avisos no tapan las ventanas."
   ]
+ ],
+ "1.1.3": [
+  [
+   "check",
+   "El menú ··· ya se abre siempre",
+   "Arreglado: no se abría en algunas canciones o se cerraba solo al deslizar la lista."
+  ],
+  [
+   "note",
+   "Menú de canción nuevo",
+   "Con portada y botones rápidos. En el móvil sube desde abajo, y se abre también manteniendo pulsada una canción o con clic derecho."
+  ],
+  [
+   "deck",
+   "Biblioteca renovada",
+   "Mosaico con tus portadas, tus cifras de un vistazo y filtros: solo las tuyas, Me gusta o por ritmo."
+  ]
  ]
 }
