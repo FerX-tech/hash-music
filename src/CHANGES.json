@@ -49,5 +49,22 @@
    "Revisión de diseño",
    "Detalles pulidos en todos los tamaños de pantalla."
   ]
+ ],
+ "1.1.1": [
+  [
+   "deck",
+   "Modo DJ",
+   "Mezcla tus canciones como un DJ: la siguiente entra mientras la actual se desvanece, con el tempo igualado y sin silencios."
+  ],
+  [
+   "note",
+   "Tu música, de cualquier artista",
+   "Puedes ocultar el catálogo de Claptone y usar HASH solo con tus canciones."
+  ],
+  [
+   "check",
+   "Mejor en Android",
+   "El botón atrás cierra pantallas, la barra de estado toma el color de la canción y hay vibración suave al tocar."
+  ]
  ]
 }
