@@ -4,7 +4,7 @@ Reproductor de música al estilo Spotify con toda la discografía de Claptone (2
 
 **Web:** https://ferx-tech.github.io/hash-music/
 
-**Versión actual:** 1.1.1
+**Versión actual:** 1.1.2
 
 ## Cómo se usa
 
@@ -30,7 +30,7 @@ Las canciones que todavía no tienes aparecen atenuadas en el catálogo.
 - **Mini reproductor flotante:** una ventanita que se queda encima de otras apps (Chrome, Edge o Brave en el ordenador).
 - **Momentos:** guarda los instantes favoritos de cada canción y salta a ellos con un toque.
 - **BPM:** HASH calcula el ritmo de tus canciones, lo muestra, permite ordenar por BPM y la Radio prefiere canciones de ritmo parecido.
-- **Modo DJ:** mezcla tus canciones como en una sesión: la siguiente entra mientras la actual se desvanece (4, 8, 12 o 16 s), con el tempo igualado. También ordena la cola por ritmo.
+- **Modo DJ:** mezcla tus canciones como en una sesión: la siguiente entra mientras la actual se desvanece (4, 8, 12 o 16 s), con el tempo igualado. También ordena la cola por ritmo, hace el cambio de graves entre canciones y, con el DJ activo, el botón Siguiente mezcla en 3 segundos.
 - **Cualquier artista:** en *Sonido y efectos → Biblioteca* puedes ocultar el catálogo de Claptone y usar HASH solo con tus propias canciones.
 
 ## Qué incluye
