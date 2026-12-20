@@ -4,7 +4,7 @@ Reproductor de música al estilo Spotify con toda la discografía de Claptone (2
 
 **Web:** https://ferx-tech.github.io/hash-music/
 
-**Versión actual:** 1.1.3
+**Versión actual:** 1.1.4
 
 ## Cómo se usa
 
@@ -34,6 +34,8 @@ Las canciones que todavía no tienes aparecen atenuadas en el catálogo.
 - **Cualquier artista:** en *Sonido y efectos → Biblioteca* puedes ocultar el catálogo de Claptone y usar HASH solo con tus propias canciones.
 
 ## Qué incluye
+
+- **Ajustes** (rueda dentada arriba o en el menú): tu perfil, modo ligero, reducir animaciones, tipo de intro (completa, rápida o sin intro), color, cristal, estilo de pantalla completa, copia de seguridad para pasar tus datos a otro dispositivo y tu historia en HASH.
 
 - Inicio, búsqueda, biblioteca, página del artista con discografía por años, álbumes y mixes automáticos.
 - Listas propias, "Me gusta", cola, aleatorio y repetir. Menú de canción con el botón ···, manteniendo pulsada una canción o con clic derecho.

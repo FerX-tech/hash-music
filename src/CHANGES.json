@@ -100,5 +100,22 @@
    "Biblioteca renovada",
    "Mosaico con tus portadas, tus cifras de un vistazo y filtros: solo las tuyas, Me gusta o por ritmo."
   ]
+ ],
+ "1.1.4": [
+  [
+   "note",
+   "Intro nueva",
+   "Una gota de luz, el logo de cristal con un espectro circular, tu saludo y una salida que se abre desde el logo."
+  ],
+  [
+   "check",
+   "Actualizaciones fiables",
+   "Al entrar, HASH te avisa si hay versión nueva y ya no te lo pide cuando ya la tienes."
+  ],
+  [
+   "deck",
+   "Ajustes",
+   "Tu perfil o cuenta, rapidez, diseño, copia de seguridad y tu historia: cuándo entraste y cuántas veces."
+  ]
  ]
 }
