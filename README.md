@@ -4,7 +4,7 @@ Reproductor de música al estilo Spotify con toda la discografía de Claptone (2
 
 **Web:** https://ferx-tech.github.io/hash-music/
 
-**Versión actual:** 1.1.4
+**Versión actual:** 1.1.5
 
 ## Cómo se usa
 
@@ -35,6 +35,7 @@ Las canciones que todavía no tienes aparecen atenuadas en el catálogo.
 
 ## Qué incluye
 
+- **Menú** en Liquid Glass: se arrastra la gota para cambiar de sección, se compacta con su botón o con la tecla `B`, y en el móvil la pestaña *Menú* lo abre entero.
 - **Ajustes** (rueda dentada arriba o en el menú): tu perfil, modo ligero, reducir animaciones, tipo de intro (completa, rápida o sin intro), color, cristal, estilo de pantalla completa, copia de seguridad para pasar tus datos a otro dispositivo y tu historia en HASH.
 
 - Inicio, búsqueda, biblioteca, página del artista con discografía por años, álbumes y mixes automáticos.
