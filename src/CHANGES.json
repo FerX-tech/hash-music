@@ -151,5 +151,22 @@
    "Busca por la letra",
    "Escribe una frase en Buscar para encontrar la canción, y filtra «Con letra» en Biblioteca."
   ]
+ ],
+ "1.1.7": [
+  [
+   "deck",
+   "Cabina DJ",
+   "Dos platos con sincronía, bucles, puntos de salto, filtro, eco, freno, efectos y mezcla automática."
+  ],
+  [
+   "note",
+   "Menú y buscador rápido",
+   "Acceso directo a la cabina, buscador de canciones y acciones con Ctrl K, y el menú del móvil con lo que suena."
+  ],
+  [
+   "check",
+   "Intro nueva",
+   "Un vinilo, la aguja que baja, focos de club y luego el logo. Se ha quitado la sección de letra."
+  ]
  ]
 }
