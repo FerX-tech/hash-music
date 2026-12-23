@@ -1,5 +1,5 @@
 // HASH service worker: app shell offline + cached covers. Updates wait until the user taps "Actualizar"; the shell is served cache-first so the visible version always matches this worker.
-const V='hash-1.1.5';
+const V='hash-1.1.6';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'].map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

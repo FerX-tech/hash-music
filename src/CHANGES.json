@@ -134,5 +134,22 @@
    "Arreglos",
    "«Nueva lista…» ya no se cierra sola en el móvil y tus listas siempre caben en pantallas bajas."
   ]
+ ],
+ "1.1.6": [
+  [
+   "note",
+   "Letra de las canciones",
+   "En pantalla completa, baja para ver la letra. Sale en inglés y puedes cambiarla a español."
+  ],
+  [
+   "deck",
+   "Tus letras",
+   "Las que ya van en tu MP3 aparecen solas. También puedes pegarlas o importar archivos .txt y .lrc."
+  ],
+  [
+   "check",
+   "Busca por la letra",
+   "Escribe una frase en Buscar para encontrar la canción, y filtra «Con letra» en Biblioteca."
+  ]
  ]
 }
