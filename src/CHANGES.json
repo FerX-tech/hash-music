@@ -185,5 +185,22 @@
    "Fallos de diseño",
    "Ajustes ordenado, ventanas que ya no transparentan y títulos que no se cortan en móviles pequeños."
   ]
+ ],
+ "1.1.9": [
+  [
+   "drop",
+   "Modo ducha",
+   "Botones grandes, pantalla que no se apaga y bloqueo para que el agua no toque nada."
+  ],
+  [
+   "note",
+   "Cola a tu gusto",
+   "Añade varias canciones a la vez, ordénalas arrastrando o con las flechas, y quita las que quieras."
+  ],
+  [
+   "check",
+   "Lo último escuchado",
+   "En Tu actividad aparece cada canción con el día, la hora y los minutos."
+  ]
  ]
 }
