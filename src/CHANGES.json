@@ -202,5 +202,22 @@
    "Lo último escuchado",
    "En Tu actividad aparece cada canción con el día, la hora y los minutos."
   ]
+ ],
+ "1.1.10": [
+  [
+   "headph",
+   "Bluetooth y parar al terminar",
+   "Controla HASH con los botones de tu altavoz. Y el botón nuevo junto a DJ para la música al acabar la canción."
+  ],
+  [
+   "deck",
+   "Cabina DJ",
+   "Ondas enfrentadas por colores, Auto DJ que usa tu cola, luces al ritmo y anillo de tiempo."
+  ],
+  [
+   "queue",
+   "Intro nueva y Cola",
+   "Una intro de partículas, y el modo ducha pasa a ser simplemente la Cola."
+  ]
  ]
 }

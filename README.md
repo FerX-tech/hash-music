@@ -4,7 +4,7 @@ Reproductor de música al estilo Spotify con toda la discografía de Claptone (2
 
 **Web:** https://ferx-tech.github.io/hash-music/
 
-**Versión actual:** 1.1.9
+**Versión actual:** 1.1.10
 
 ## Cómo se usa
 
@@ -35,10 +35,11 @@ Las canciones que todavía no tienes aparecen atenuadas en el catálogo.
 
 ## Qué incluye
 
-- **Modo ducha** (tecla `D`): botones grandes, pantalla siempre encendida y bloqueo contra toques del agua.
-- **Editor de cola:** añade varias canciones a la vez, ordénalas arrastrando y quita las que quieras.
+- **Cola** (tecla `C`): pantalla con lo que suena y todo lo que viene después, para añadir, ordenar y quitar.
+- **Parar al terminar** (tecla `P`, botón junto a DJ): al acabar la canción no suena otra.
+- **Bluetooth y mandos:** los botones del altavoz, los auriculares o el coche pausan, reproducen y cambian de canción; en la cabina mandan sobre los platos.
 - **Historial:** en *Tu actividad*, lo último escuchado con su día y hora.
-- **Cabina DJ** (tecla `J`): dos platos con mandos giratorios y faders, sincronía de ritmo, 8 saltos, bucles, efectos (eco, reverb, flanger, cortes, redoble, rebobinar, freno), 8 pads sintetizados, caja de ritmos de 16 pasos, pad táctil y mezcla automática con 5 estilos. En el móvil va por pestañas.
+- **Cabina DJ** (tecla `J`): dos platos con mandos giratorios y faders, sincronía de ritmo, 8 saltos, bucles, efectos (eco, reverb, flanger, cortes, redoble, rebobinar, freno), 8 pads sintetizados, caja de ritmos de 16 pasos, pad táctil y mezcla automática con 5 estilos, Auto DJ que sigue tu cola, ondas enfrentadas por colores y luces al ritmo. En el móvil va por pestañas.
 - **Buscador rápido** (`Ctrl`/`⌘` + `K`): canciones, listas y acciones.
 - **Menú** en Liquid Glass: se arrastra la gota para cambiar de sección, se compacta con su botón o con la tecla `B`, y en el móvil la pestaña *Menú* lo abre entero.
 - **Ajustes** (rueda dentada arriba o en el menú): tu perfil, modo ligero, reducir animaciones, tipo de intro (completa, rápida o sin intro), color, cristal, estilo de pantalla completa, copia de seguridad para pasar tus datos a otro dispositivo y tu historia en HASH.
